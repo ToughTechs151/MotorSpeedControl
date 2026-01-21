@@ -29,7 +29,7 @@ public class RobotContainer {
       new CommandXboxController(OIConstants.OPERATOR_CONTROLLER_PORT);
 
   // Create the motor subsystem.
-  private final MotorSubsystem motor = new MotorSubsystem(MotorSubsystem.initializeHardware());
+  private final MotorSubsystem motor = new MotorSubsystem();
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {

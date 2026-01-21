@@ -28,17 +28,6 @@ import frc.robot.util.TunableNumber;
 /** Motor with PID plus feedforward speed control. */
 public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
-  /** Hardware components for the motor subsystem. */
-  public static class Hardware {
-    SparkMax motor;
-    RelativeEncoder encoder;
-
-    public Hardware(SparkMax motor, RelativeEncoder encoder) {
-      this.motor = motor;
-      this.encoder = encoder;
-    }
-  }
-
   private final SparkMax motor;
   private final RelativeEncoder encoder;
   private final SparkMaxConfig motorConfig = new SparkMaxConfig();
@@ -67,23 +56,9 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
       new SimpleMotorFeedforward(staticGain.get(), velocityGain.get(), accelerationGain.get());
 
   /** Create a new motorSubsystem controlled by a Profiled PID COntroller . */
-  public MotorSubsystem(Hardware motorHardware) {
-    this.motor = motorHardware.motor;
-    this.encoder = motorHardware.encoder;
-
-    initializeMotor();
-
-    // Add buttons for the dashboard
-    SmartDashboard.putData(
-        "Brake Mode",
-        new InstantCommand(() -> setBrakeMode(true)).ignoringDisable(true).withName("Brake Mode"));
-
-    SmartDashboard.putData(
-        "Coast Mode",
-        new InstantCommand(() -> setBrakeMode(false)).ignoringDisable(true).withName("Coast Mode"));
-  }
-
-  private void initializeMotor() {
+  public MotorSubsystem() {
+    motor = new SparkMax(MotorConstants.MOTOR_PORT, MotorType.kBrushless);
+    encoder = motor.getEncoder();
 
     motorConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(MotorConstants.CURRENT_LIMIT);
 
@@ -102,18 +77,15 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     motorController.setTolerance(MotorConstants.MOTOR_TOLERANCE_RPM);
 
     disableMotor();
-  }
 
-  /**
-   * Create hardware devices for the motor subsystem.
-   *
-   * @return Hardware object containing all necessary devices for this subsystem
-   */
-  public static Hardware initializeHardware() {
-    SparkMax motor = new SparkMax(MotorConstants.MOTOR_PORT, MotorType.kBrushless);
-    RelativeEncoder encoder = motor.getEncoder();
+    // Add buttons for the dashboard
+    SmartDashboard.putData(
+        "Brake Mode",
+        new InstantCommand(() -> setBrakeMode(true)).ignoringDisable(true).withName("Brake Mode"));
 
-    return new Hardware(motor, encoder);
+    SmartDashboard.putData(
+        "Coast Mode",
+        new InstantCommand(() -> setBrakeMode(false)).ignoringDisable(true).withName("Coast Mode"));
   }
 
   @Override
