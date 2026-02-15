@@ -5,6 +5,7 @@
 package frc.sim;
 
 import com.revrobotics.sim.SparkMaxSim;
+import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N2;
 import edu.wpi.first.math.system.LinearSystem;
@@ -22,7 +23,8 @@ public class MotorModel implements AutoCloseable {
 
   private final MotorSubsystem motorSubsystem;
   private double simMotorCurrent = 0.0;
-  private SparkMaxSim sparkSim;
+  private final SparkMaxSim sparkSim;
+  private final SparkMax motor;
 
   // The motor gearbox represents a gearbox containing one motor.
   private final DCMotor motorGearbox = DCMotor.getNEO(1);
@@ -37,22 +39,18 @@ public class MotorModel implements AutoCloseable {
   public MotorModel(MotorSubsystem motorSubsystemToSimulate) {
 
     motorSubsystem = motorSubsystemToSimulate;
-    simulationInit();
-
-    // There is nothing to add to the dashboard for this sim since output is motor speed.
-  }
-
-  /** Initialize the simulation. */
-  public void simulationInit() {
-
     // Setup a simulation of the SparkMax and methods to set values
     sparkSim = new SparkMaxSim(motorSubsystem.getMotor(), motorGearbox);
+    motor = motorSubsystem.getMotor();
+
+    // There is nothing to add to the dashboard for this sim since output is motor speed.
   }
 
   /** Update the simulation model. */
   public void updateSim() {
 
-    double inputVoltage = motorSubsystem.getVoltageCommand();
+    // double inputVoltage = motorSubsystem.getVoltageCommand();
+    double inputVoltage = motor.getAppliedOutput() * motor.getBusVoltage();
     motorSim.setInput(inputVoltage);
 
     // Next, we update it. The standard loop time is 20ms.
