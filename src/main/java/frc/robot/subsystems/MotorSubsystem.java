@@ -60,7 +60,9 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     motorConfig
         .encoder
         .velocityConversionFactor(MotorConstants.MOTOR_ROTATIONS_PER_ENCODER_ROTATION)
-        .positionConversionFactor(MotorConstants.MOTOR_ROTATIONS_PER_ENCODER_ROTATION);
+        .positionConversionFactor(MotorConstants.MOTOR_ROTATIONS_PER_ENCODER_ROTATION)
+        .quadratureMeasurementPeriod(32)
+        .quadratureAverageDepth(8);
 
     // Closed loop controller on SparkMax
     controller = motor.getClosedLoopController();
