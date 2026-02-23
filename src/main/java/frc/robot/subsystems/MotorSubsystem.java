@@ -7,6 +7,7 @@ package frc.robot.subsystems;
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
+import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
@@ -30,7 +31,7 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
   private final SparkMax motor;
   private final RelativeEncoder encoder;
-  private final SparkMaxConfig motorConfig = new SparkMaxConfig();
+  private final SparkMaxConfig motorConfig;
   private SparkClosedLoopController controller;
 
   private boolean motorEnabled;
@@ -53,6 +54,7 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
   public MotorSubsystem() {
     motor = new SparkMax(MotorConstants.MOTOR_PORT, MotorType.kBrushless);
     encoder = motor.getEncoder();
+    motorConfig = new SparkMaxConfig();
 
     motorConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(MotorConstants.CURRENT_LIMIT);
 
@@ -69,10 +71,13 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     motorConfig.closedLoop.p(proportionalGain.get()).i(0).d(0).outputRange(-1.0, 1.0);
     motorConfig
         .closedLoop
+        .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+        .p(0.0001)
+        .i(0)
+        .d(0)
+        .outputRange(-1.0, 1.0)
         .feedForward
-        .kS(staticGain.get())
-        .kV(velocityGain.get())
-        .kA(accelerationGain.get());
+        .kV(velocityGain.get());
 
     motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     motor.clearFaults();
@@ -102,7 +107,7 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     SmartDashboard.putNumber("motor Position", encoder.getPosition());
     SmartDashboard.putNumber("motor Current", getCurrent());
     SmartDashboard.putBoolean("motor Enabled", motorEnabled);
-    SmartDashboard.putNumber("motor Setpoint", controller.getSetpoint());
+    // SmartDashboard.putNumber("motor Setpoint", controller.getSetpoint());
   }
 
   /** Returns a Command that runs the motor forward at a tunable set speed. */
@@ -182,7 +187,7 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
     // Clear the enabled flag and update the controller to zero the motor command
     motorEnabled = false;
-    controller.setSetpoint(0.0, ControlType.kVoltage);
+    // controller.setSetpoint(0.0, ControlType.kVoltage);
 
     // Cancel any command that is active
     Command currentCommand = CommandScheduler.getInstance().requiring(this);
@@ -238,13 +243,7 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
     // Read and set tunable values for PID controller and Feedforward
     SparkMaxConfig motorConfig = new SparkMaxConfig();
-    motorConfig.closedLoop.p(proportionalGain.get());
-    motorConfig
-        .closedLoop
-        .feedForward
-        .kS(staticGain.get())
-        .kV(velocityGain.get())
-        .kA(accelerationGain.get());
+    motorConfig.closedLoop.p(proportionalGain.get()).feedForward.kV(velocityGain.get());
     motor.configure(
         motorConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
   }
