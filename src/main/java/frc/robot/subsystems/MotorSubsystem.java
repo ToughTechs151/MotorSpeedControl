@@ -63,8 +63,8 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
         .encoder
         .velocityConversionFactor(MotorConstants.MOTOR_ROTATIONS_PER_ENCODER_ROTATION)
         .positionConversionFactor(MotorConstants.MOTOR_ROTATIONS_PER_ENCODER_ROTATION)
-        .quadratureMeasurementPeriod(32)
-        .quadratureAverageDepth(8);
+        .quadratureMeasurementPeriod(10)
+        .quadratureAverageDepth(2);
 
     // Closed loop controller on SparkMax
     controller = motor.getClosedLoopController();
@@ -187,7 +187,7 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
     // Clear the enabled flag and update the controller to zero the motor command
     motorEnabled = false;
-    // controller.setSetpoint(0.0, ControlType.kVoltage);
+    controller.setSetpoint(0.0, ControlType.kVoltage);
 
     // Cancel any command that is active
     Command currentCommand = CommandScheduler.getInstance().requiring(this);

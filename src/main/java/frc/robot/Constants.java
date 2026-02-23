@@ -44,11 +44,11 @@ public final class Constants {
     public static final int CURRENT_LIMIT = 40;
 
     // Constants tunable through TunableNumbers
-    public static final double MOTOR_FIXED_SPEED_RPM = 500.0 / MOTOR_GEAR_RATIO;
+    public static final double MOTOR_FIXED_SPEED_RPM = 2000.0 / MOTOR_GEAR_RATIO;
     public static final double MOTOR_MAX_JOYSTICK_SPEED_RPM = 4000.0 / MOTOR_GEAR_RATIO;
     public static final double MOTOR_KP_VOLTS_PER_RPM = 0.0001 * MOTOR_GEAR_RATIO;
     public static final double MOTOR_KS_VOLTS = 0.1;
-    public static final double MOTOR_KV_VOLTS_PER_RPM = 0.000167 * MOTOR_GEAR_RATIO;
+    public static final double MOTOR_KV_VOLTS_PER_RPM = 1.0/5767.0 * MOTOR_GEAR_RATIO;
     public static final double MOTOR_KA_VOLTS_PER_RPM2 = 0.0;
   }
 

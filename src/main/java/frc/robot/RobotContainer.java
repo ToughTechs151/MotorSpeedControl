@@ -40,8 +40,8 @@ public class RobotContainer {
     SmartDashboard.putData(motor);
 
     // Set the default motor command to control via the joystick
-    motor.setDefaultCommand(
-        motor.getJoystickCommand(operatorController).withName("Joystick Control"));
+    // motor.setDefaultCommand(
+    //     motor.getJoystickCommand(operatorController).withName("Joystick Control"));
   }
 
   /** Use this method to define your button->command mappings. */
