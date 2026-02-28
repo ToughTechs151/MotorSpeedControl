@@ -137,7 +137,8 @@
             "properties": {
               "topic": "/SmartDashboard/Brake Mode",
               "period": 0.06,
-              "show_type": false
+              "show_type": false,
+              "maximize_button_space": false
             }
           },
           {
@@ -150,7 +151,8 @@
             "properties": {
               "topic": "/SmartDashboard/Coast Mode",
               "period": 0.06,
-              "show_type": false
+              "show_type": false,
+              "maximize_button_space": false
             }
           },
           {
@@ -235,6 +237,48 @@
             "type": "Text Display",
             "properties": {
               "topic": "/SmartDashboard/motor Position",
+              "period": 0.06,
+              "data_type": "double",
+              "show_submit_button": false
+            }
+          },
+          {
+            "title": "Motor Fixed Speed",
+            "x": 1024.0,
+            "y": 128.0,
+            "width": 128.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/SmartDashboard/TunableNumbers/Motor Fixed Speed",
+              "period": 0.06,
+              "data_type": "double",
+              "show_submit_button": false
+            }
+          },
+          {
+            "title": "Motor Kv",
+            "x": 1024.0,
+            "y": 256.0,
+            "width": 128.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/SmartDashboard/TunableNumbers/Motor Kv",
+              "period": 0.06,
+              "data_type": "double",
+              "show_submit_button": false
+            }
+          },
+          {
+            "title": "Motor Kp",
+            "x": 1024.0,
+            "y": 384.0,
+            "width": 128.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/SmartDashboard/TunableNumbers/Motor Kp",
               "period": 0.06,
               "data_type": "double",
               "show_submit_button": false

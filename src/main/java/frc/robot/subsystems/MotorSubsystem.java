@@ -68,11 +68,10 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
     // Closed loop controller on SparkMax
     controller = motor.getClosedLoopController();
-    motorConfig.closedLoop.p(proportionalGain.get()).i(0).d(0).outputRange(-1.0, 1.0);
     motorConfig
         .closedLoop
         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-        .p(0.0001)
+        .p(proportionalGain.get())
         .i(0)
         .d(0)
         .outputRange(-1.0, 1.0)
@@ -107,7 +106,6 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     SmartDashboard.putNumber("motor Position", encoder.getPosition());
     SmartDashboard.putNumber("motor Current", getCurrent());
     SmartDashboard.putBoolean("motor Enabled", motorEnabled);
-    // SmartDashboard.putNumber("motor Setpoint", controller.getSetpoint());
   }
 
   /** Returns a Command that runs the motor forward at a tunable set speed. */
