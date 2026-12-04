@@ -5,165 +5,125 @@
     {
       "name": "Teleoperated",
       "grid_layout": {
-        "layouts": [],
-        "containers": []
-      }
-    },
-    {
-      "name": "Autonomous",
-      "grid_layout": {
-        "layouts": [],
-        "containers": []
-      }
-    },
-    {
-      "name": "Status",
-      "grid_layout": {
-        "layouts": [],
-        "containers": [
+        "layouts": [
           {
-            "title": "Buildtime",
-            "x": 0.0,
-            "y": 384.0,
-            "width": 1152.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Buildtime",
-              "period": 0.06,
-              "data_type": "string",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "Changes",
+            "title": "Tunables",
             "x": 0.0,
             "y": 128.0,
-            "width": 1152.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Changes",
-              "period": 0.06,
-              "data_type": "string",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "Commit",
-            "x": 0.0,
-            "y": 256.0,
-            "width": 1152.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Commit",
-              "period": 0.06,
-              "data_type": "string",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "Deployhost",
-            "x": 512.0,
-            "y": 0.0,
             "width": 256.0,
-            "height": 128.0,
-            "type": "Text Display",
+            "height": 384.0,
+            "type": "List Layout",
             "properties": {
-              "topic": "/SmartDashboard/Deployhost",
-              "period": 0.06,
-              "data_type": "string",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "Deploytime",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Deploytime",
-              "period": 0.06,
-              "data_type": "string",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "User",
-            "x": 256.0,
-            "y": 0.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/User",
-              "period": 0.06,
-              "data_type": "string",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "Remote",
-            "x": 0.0,
-            "y": 512.0,
-            "width": 1152.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/Remote",
-              "period": 0.06,
-              "data_type": "string",
-              "show_submit_button": false
-            }
+              "label_position": "TOP"
+            },
+            "children": [
+              {
+                "title": "Motor Fixed Speed",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunables/Motor Fixed Speed",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Motor Joystick Speed",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunables/Motor Joystick Speed",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Motor Kp",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunables/Motor Kp",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Motor Kv",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunables/Motor Kv",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              }
+            ]
           }
-        ]
-      }
-    },
-    {
-      "name": "Motor",
-      "grid_layout": {
-        "layouts": [],
+        ],
         "containers": [
           {
-            "title": "Brake Mode",
+            "title": "BrakeCommand",
+            "x": 384.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 128.0,
+            "type": "Toggle Button",
+            "properties": {
+              "topic": "Elastic/BrakeCommand",
+              "period": 0.06,
+              "data_type": "boolean"
+            }
+          },
+          {
+            "title": "CoastCommand",
+            "x": 384.0,
+            "y": 128.0,
+            "width": 256.0,
+            "height": 128.0,
+            "type": "Toggle Button",
+            "properties": {
+              "topic": "Elastic/CoastCommand",
+              "period": 0.06,
+              "data_type": "boolean"
+            }
+          },
+          {
+            "title": "Motor Subsystem",
             "x": 0.0,
             "y": 0.0,
             "width": 256.0,
             "height": 128.0,
-            "type": "Command",
+            "type": "Subsystem",
             "properties": {
-              "topic": "/SmartDashboard/Brake Mode",
-              "period": 0.06,
-              "show_type": false,
-              "maximize_button_space": false
-            }
-          },
-          {
-            "title": "Coast Mode",
-            "x": 0.0,
-            "y": 128.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Command",
-            "properties": {
-              "topic": "/SmartDashboard/Coast Mode",
-              "period": 0.06,
-              "show_type": false,
-              "maximize_button_space": false
+              "topic": "/Telemetry/Motor Subsystem",
+              "period": 0.06
             }
           },
           {
             "title": "Batt Volt",
-            "x": 0.0,
+            "x": 384.0,
             "y": 384.0,
             "width": 128.0,
             "height": 128.0,
             "type": "Text Display",
             "properties": {
-              "topic": "/SmartDashboard/Batt Volt",
+              "topic": "/Telemetry/Batt Volt",
               "period": 0.06,
               "data_type": "double",
               "show_submit_button": false
@@ -171,13 +131,13 @@
           },
           {
             "title": "motor Current",
-            "x": 640.0,
+            "x": 768.0,
             "y": 128.0,
-            "width": 256.0,
+            "width": 128.0,
             "height": 128.0,
             "type": "Text Display",
             "properties": {
-              "topic": "/SmartDashboard/motor Current",
+              "topic": "/Telemetry/Motor/motor Current",
               "period": 0.06,
               "data_type": "double",
               "show_submit_button": false
@@ -185,13 +145,13 @@
           },
           {
             "title": "motor Enabled",
-            "x": 128.0,
-            "y": 384.0,
+            "x": 768.0,
+            "y": 0.0,
             "width": 128.0,
             "height": 128.0,
             "type": "Boolean Box",
             "properties": {
-              "topic": "/SmartDashboard/motor Enabled",
+              "topic": "/Telemetry/Motor/motor Enabled",
               "period": 0.06,
               "data_type": "boolean",
               "true_color": 4283215696,
@@ -202,13 +162,13 @@
           },
           {
             "title": "motor Speed",
-            "x": 640.0,
+            "x": 768.0,
             "y": 256.0,
-            "width": 256.0,
+            "width": 128.0,
             "height": 128.0,
             "type": "Text Display",
             "properties": {
-              "topic": "/SmartDashboard/motor Speed",
+              "topic": "/Telemetry/Motor/motor Speed",
               "period": 0.06,
               "data_type": "double",
               "show_submit_button": false
@@ -216,71 +176,121 @@
           },
           {
             "title": "motor Voltage",
-            "x": 640.0,
+            "x": 768.0,
+            "y": 384.0,
+            "width": 128.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/Telemetry/Motor/motor Voltage",
+              "period": 0.06,
+              "data_type": "double",
+              "show_submit_button": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Build",
+      "grid_layout": {
+        "layouts": [],
+        "containers": [
+          {
+            "title": "Buildtime",
+            "x": 0.0,
+            "y": 0.0,
+            "width": 1024.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/Telemetry/Build/Buildtime",
+              "period": 0.06,
+              "data_type": "string",
+              "show_submit_button": false
+            }
+          },
+          {
+            "title": "Branch",
+            "x": 1024.0,
+            "y": 384.0,
+            "width": 256.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/Telemetry/Build/Branch",
+              "period": 0.06,
+              "data_type": "string",
+              "show_submit_button": false
+            }
+          },
+          {
+            "title": "Changes",
+            "x": 0.0,
+            "y": 128.0,
+            "width": 1024.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/Telemetry/Build/Changes",
+              "period": 0.06,
+              "data_type": "string",
+              "show_submit_button": false
+            }
+          },
+          {
+            "title": "Commit",
+            "x": 0.0,
+            "y": 256.0,
+            "width": 1024.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/Telemetry/Build/Commit",
+              "period": 0.06,
+              "data_type": "string",
+              "show_submit_button": false
+            }
+          },
+          {
+            "title": "Deployhost",
+            "x": 1024.0,
             "y": 0.0,
             "width": 256.0,
             "height": 128.0,
             "type": "Text Display",
             "properties": {
-              "topic": "/SmartDashboard/motor Voltage",
+              "topic": "/Telemetry/Build/Deployhost",
               "period": 0.06,
-              "data_type": "double",
+              "data_type": "string",
               "show_submit_button": false
             }
           },
           {
-            "title": "motor Position",
-            "x": 640.0,
-            "y": 384.0,
+            "title": "Deploytime",
+            "x": 1024.0,
+            "y": 128.0,
             "width": 256.0,
             "height": 128.0,
             "type": "Text Display",
             "properties": {
-              "topic": "/SmartDashboard/motor Position",
+              "topic": "/Telemetry/Build/Deploytime",
               "period": 0.06,
-              "data_type": "double",
+              "data_type": "string",
               "show_submit_button": false
             }
           },
           {
-            "title": "Motor Fixed Speed",
-            "x": 1024.0,
-            "y": 128.0,
-            "width": 128.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/TunableNumbers/Motor Fixed Speed",
-              "period": 0.06,
-              "data_type": "double",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "Motor Kv",
+            "title": "User",
             "x": 1024.0,
             "y": 256.0,
-            "width": 128.0,
+            "width": 256.0,
             "height": 128.0,
             "type": "Text Display",
             "properties": {
-              "topic": "/SmartDashboard/TunableNumbers/Motor Kv",
+              "topic": "/Telemetry/Build/User",
               "period": 0.06,
-              "data_type": "double",
-              "show_submit_button": false
-            }
-          },
-          {
-            "title": "Motor Kp",
-            "x": 1024.0,
-            "y": 384.0,
-            "width": 128.0,
-            "height": 128.0,
-            "type": "Text Display",
-            "properties": {
-              "topic": "/SmartDashboard/TunableNumbers/Motor Kp",
-              "period": 0.06,
-              "data_type": "double",
+              "data_type": "string",
               "show_submit_button": false
             }
           }

@@ -2,10 +2,10 @@ package frc.sim;
 
 /* Code poached from https://github.com/RobotCasserole1736/TheBestSwerve2021 */
 
-import edu.wpi.first.wpilibj.RobotBase;
-import edu.wpi.first.wpilibj.simulation.BatterySim;
-import edu.wpi.first.wpilibj.simulation.PDPSim;
-import edu.wpi.first.wpilibj.simulation.RoboRioSim;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.simulation.BatterySim;
+import org.wpilib.simulation.PDPSim;
+import org.wpilib.simulation.RoboRioSim;
 import frc.robot.Robot;
 import java.util.Random;
 

@@ -4,29 +4,35 @@
 
 package frc.robot;
 
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import org.wpilib.driverstation.MatchState;
+import org.wpilib.driverstation.RobotState;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchType;
+import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.framework.TimedRobot;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.CommandScheduler;
 import frc.sim.RobotModel;
 
 /**
- * The VM is configured to automatically run this class, and to call the functions corresponding to
- * each mode, as described in the TimedRobot documentation. If you change the name of this class or
- * the package after creating this project, you must also update the build.gradle file in the
+ * The VM is configured to automatically run this class, and to call the
+ * functions corresponding to
+ * each mode, as described in the TimedRobot documentation. If you change the
+ * name of this class or
+ * the package after creating this project, you must also update the
+ * build.gradle file in the
  * project.
  */
 public class Robot extends TimedRobot {
   private Command autonomousCommand;
-  private RobotContainer robotContainer;
-  private DataLogging datalog;
+  private final RobotContainer robotContainer;
+  private final DataLogging datalog;
 
   /**
-   * {@code robotInit} runs when the robot first starts up. It is used to create the robot
+   * {@code Robot} Robot constructor. It is used to create the robot
    * container, and can optionally be used for any initialization code.
    */
-  @Override
-  public void robotInit() {
+  public Robot() {
 
     // Initialize the data logging.
     datalog = DataLogging.getInstance();
@@ -37,25 +43,33 @@ public class Robot extends TimedRobot {
     // Instantiate our RobotContainer. This will perform all our button bindings,
     // and put our
     // autonomous chooser on the dashboard.
-    this.robotContainer = new RobotContainer();
+    robotContainer = new RobotContainer();
 
-    datalog.dataLogRobotContainerInit(this.robotContainer);
   }
 
   /**
-   * {@code robotPeriodic} called every 20 ms, no matter the mode. Use this for items like
-   * diagnostics that you want ran during disabled, autonomous, teleoperated and test.
+   * {@code robotPeriodic} called every 20 ms, no matter the mode. Use this for
+   * items like
+   * diagnostics that you want ran during disabled, autonomous, teleoperated and
+   * test.
    *
-   * <p>This runs after the mode specific periodic functions, but before LiveWindow and
+   * <p>
+   * This runs after the mode specific periodic functions, but before LiveWindow
+   * and
    * SmartDashboard integrated updating.
    */
   @Override
   public void robotPeriodic() {
-    // Runs the Scheduler. This is responsible for polling buttons, adding newly-scheduled commands,
-    // running already-scheduled commands, removing finished or interrupted commands, and running
-    // subsystem periodic() methods. This must be called from the robot's periodic block in order
+    // Runs the Scheduler. This is responsible for polling buttons, adding
+    // newly-scheduled commands,
+    // running already-scheduled commands, removing finished or interrupted
+    // commands, and running
+    // subsystem periodic() methods. This must be called from the robot's periodic
+    // block in order
     // for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
+
+    robotContainer.updateTelemetry();
 
     // Must be at the end of robotPeriodic
     datalog.periodic();
@@ -80,25 +94,18 @@ public class Robot extends TimedRobot {
   }
 
   /**
-   * {@code autonomousInit} runs when the robot enters autonomous mode. It is used to schedule the
+   * {@code autonomousInit} runs when the robot enters autonomous mode. It is used
+   * to schedule the
    * desired autonomous command selected by your {@link RobotContainer} class.
    */
   @Override
   public void autonomousInit() {
 
-    if (this.robotContainer == null) {
-      DriverStation.reportError("autonomousInit called with null robotContainer", false);
-    } else {
+    autonomousCommand = robotContainer.getAutonomousCommand();
 
-      // Cancel any commands already running.
-      CommandScheduler.getInstance().cancelAll();
-
-      this.autonomousCommand = this.robotContainer.getAutonomousCommand();
-
-      // schedule the autonomous command (example)
-      if (this.autonomousCommand != null) {
-        this.autonomousCommand.schedule();
-      }
+    // schedule the autonomous command (example)
+    if (autonomousCommand != null) {
+      CommandScheduler.getInstance().schedule(autonomousCommand);
     }
   }
 
@@ -130,7 +137,7 @@ public class Robot extends TimedRobot {
 
   /** This function is called once at the start of test mode. */
   @Override
-  public void testInit() {
+  public void utilityInit() {
     // Cancels all running commands at the start of test mode.
     CommandScheduler.getInstance().cancelAll();
     // Generally test mode will have the same Init and Periodic code as Teleop,
@@ -140,7 +147,7 @@ public class Robot extends TimedRobot {
 
   /** This function is called periodically during test mode. */
   @Override
-  public void testPeriodic() {
+  public void utilityPeriodic() {
     // Generally test mode will have the same Init and Periodic code as Teleop,
     // so call them here. Replace if desired. If you don't call teleopPeriodic
     // here, then add a call to StartLoopTime.

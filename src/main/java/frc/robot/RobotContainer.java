@@ -4,11 +4,12 @@
 
 package frc.robot;
 
-import edu.wpi.first.wpilibj.DataLogManager;
-import edu.wpi.first.wpilibj.PowerDistribution;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import org.wpilib.system.DataLogManager;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.hardware.power.PowerDistribution;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.button.CommandXboxController;
 import frc.robot.Constants.OIConstants;
 import frc.robot.subsystems.MotorSubsystem;
 
@@ -22,10 +23,10 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
 
   // First we do things that are in all Robots.
-  private PowerDistribution pdp = new PowerDistribution();
+  private final PowerDistribution pdp = new PowerDistribution(CANPort.CAN_S0);
 
   // The driver's controller
-  private CommandXboxController operatorController =
+  private final CommandXboxController operatorController =
       new CommandXboxController(OIConstants.OPERATOR_CONTROLLER_PORT);
 
   // Create the motor subsystem.
@@ -37,19 +38,17 @@ public class RobotContainer {
     // Configure the button bindings and Shuffleboard
     configureButtonBindings();
 
-    SmartDashboard.putData(motor);
-
     // Set the default motor command to control via the joystick
-    // motor.setDefaultCommand(
-    //     motor.getJoystickCommand(operatorController).withName("Joystick Control"));
+    motor.setDefaultCommand(
+        motor.getJoystickCommand(operatorController).withName("Joystick Control"));
   }
 
   /** Use this method to define your button->command mappings. */
   private void configureButtonBindings() {
     // Run the motor at the defined speed while the right or left trigger is held.
-    operatorController.rightTrigger().whileTrue(motor.runForward().withName("Motor: Run Forward"));
+    operatorController.a().whileTrue(motor.runForward().withName("Motor: Run Forward"));
 
-    operatorController.leftTrigger().whileTrue(motor.runReverse().withName("Motor: Run Reverse"));
+    operatorController.b().whileTrue(motor.runReverse().withName("Motor: Run Reverse"));
   }
 
   /**
@@ -60,6 +59,13 @@ public class RobotContainer {
   public void disableSubsystems() {
     motor.disableMotor();
     DataLogManager.log("disableSubsystems");
+  }
+
+  /** Update telemetry. */
+  public void updateTelemetry() {
+    // Put subsystems to telemetry.
+    Telemetry.log("Motor Subsystem", motor);
+    Telemetry.log("PDP", pdp);
   }
 
   /**
@@ -78,7 +84,7 @@ public class RobotContainer {
    * @return The PowerDistribution module.
    */
   public PowerDistribution getPdp() {
-    return this.pdp;
+    return pdp;
   }
 
   /**

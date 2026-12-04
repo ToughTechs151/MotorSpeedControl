@@ -109,8 +109,6 @@ Temporary Items
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/snippets.*
-!.vscode/custom-dictionary-workspace.txt
 
 ### Windows ###
 # Windows thumbnail cache files
@@ -171,31 +169,19 @@ out/
 .fleet
 
 # Simulation GUI and other tools window save file
+networktables.json
+simgui.json
 *-window.json
+
 # Simulation data log directory
 logs/
-# Folder that has CTRE Phoenix Sim Device config storage
+
+# Folder that has CTRE Phoenix Sim device config storage
 ctre_sim/
 
-glass.json
+# clangd
+/.cache
+compile_commands.json
 
-# Ignore Splash Screen txt files
-src/main/resources/*.txt
-!src/main/resources/placeholder.txt
-
-# Robot deploy txt files
-src/main/deploy/*.txt
-
-# NetworkTable Persistence files
-networktables.ini
-networktables.ini.bak
-networktables.json
-networktables.json.bck
-
-# Data Log Files
-FRC_202*
-FRC_TBD*
-datalogtool.json
-
-# Simulation Gui files
-simgui*.json
+# Eclipse generated file for annotation processors
+.factorypath
