@@ -2,10 +2,6 @@ plugins {
     id "java"
     id "application"
     id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
-    id 'com.diffplug.spotless' version '6.16.0'
-    id "com.github.spotbugs" version "5.2.3"
-    id "jacoco"
-    id "org.sonarqube" version "4.4.1.3373"
 }
 
 java {
@@ -53,10 +49,6 @@ deploy {
 
 def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
 
-// test
-apply from: ".ttgradle/splash.gradle"
-apply from: ".ttgradle/deploytag.gradle"
-
 // Set to true to use debug for simulation including JNI
 wpi.java.runSimWithDebugJni = false
 
@@ -85,26 +77,12 @@ dependencies {
     simulationRelease wpi.sim.enableRelease()
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
-    testImplementation 'org.assertj:assertj-core:3.24.2'
-    testImplementation 'org.mockito:mockito-core:3.+'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.1'
-    compileOnly 'net.jcip:jcip-annotations:1.0'
-    compileOnly 'com.github.spotbugs:spotbugs-annotations:4.7.3'
-
-    spotbugsPlugins('com.mebigfatguy.sb-contrib:sb-contrib:7.6.0') { transitive = false }
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {
     useJUnitPlatform()
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
-    finalizedBy jacocoTestReport
-}
-
-jacocoTestReport {
-    dependsOn test
-    reports {
-        xml.required = true
-    }
 }
 
 // Simulation configuration (e.g. environment variables).
@@ -122,104 +100,8 @@ jar {
     from('vendordeps') { into 'backup/vendordeps' }
     from('build.gradle') { into 'backup' }
 }
-sourceSets {
-    test {
-        java.srcDir 'src/test/java'
-    }
-}
+
 // Configure string concat to always inline compile
 tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
 }
-
-sonarqube {
-    properties {
-        property "sonar.projectKey", "ToughTechs151_MotorSpeedControl"
-        property "sonar.organization", "toughtechs151"
-        property "sonar.host.url", "https://sonarcloud.io"
-        property "sonar.java.spotbugs.reportPaths", "${buildDir}/reports/spotbugs/main.xml"
-    }
-}
-
-spotless {
-    java {
-        target fileTree('.') {
-            include '**/*.java'
-            exclude '**/build/**', '**/build-*/**'
-        }
-        toggleOffOn()
-        googleJavaFormat()
-        removeUnusedImports()
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-    groovyGradle {
-        target fileTree('.') {
-            include '**/*.gradle'
-            exclude '**/build/**', '**/build-*/**'
-        }
-        greclipse()
-        indentWithSpaces(4)
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-    format 'xml', {
-        target fileTree('.') {
-            include '**/*.xml'
-            exclude '**/build/**', '**/build-*/**'
-        }
-        eclipseWtp('xml')
-        trimTrailingWhitespace()
-        indentWithSpaces(2)
-        endWithNewline()
-    }
-    format 'misc', {
-        target fileTree('.') {
-            include '**/*.md', '**/.gitignore'
-            exclude '**/build/**', '**/build-*/**'
-        }
-        trimTrailingWhitespace()
-        indentWithSpaces(2)
-        endWithNewline()
-    }
-}
-
-spotbugs {
-    ignoreFailures = true
-    excludeFilter = file("config/spotbugs/excludeFilter.xml")
-    reportsDir = file("$project.buildDir/reports/spotbugs")
-    effort = "max"
-    reportLevel = 'low'
-    onlyAnalyze = ['frc.robot']
-}
-
-spotbugsMain {
-    reports {
-        html {
-            enabled = true
-            stylesheet = 'fancy-hist.xsl'
-        }
-        xml {
-            enabled = true
-        }
-    }
-}
-
-spotbugsTest {
-    reports {
-        html {
-            enabled = true
-            stylesheet = 'fancy-hist.xsl'
-        }
-        xml {
-            enabled = true
-        }
-    }
-}
-
-javadoc {
-    options.addStringOption('encoding', 'UTF-8')
-}
-
-// Run spotlessApply before compiling to fix style errors.
-compileJava.dependsOn 'spotlessApply'
