@@ -66,5 +66,6 @@
     "Feedforward",
     "PIDF",
     "Tunables"
-  ]
+  ],
+  "java.compile.nullAnalysis.mode": "automatic"
 }
