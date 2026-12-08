@@ -1,2 +1,0 @@
-Build hostname: G15 and project folder: C:\Users\jwtar\Documents\FRCProjects\MotorSpeedControl
-Build Date Time: 08-12-2026 11:06:55
