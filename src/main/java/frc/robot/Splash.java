@@ -1,13 +1,13 @@
 package frc.robot;
 
-import org.wpilib.system.Filesystem;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.framework.RobotBase;
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.system.Filesystem;
+import org.wpilib.telemetry.Telemetry;
 
 @java.lang.SuppressWarnings("squid:S106")
 class Splash {

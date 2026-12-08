@@ -4,14 +4,14 @@
 
 package frc.robot;
 
-import org.wpilib.system.DataLogManager;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.hardware.bus.CANPort;
-import org.wpilib.hardware.power.PowerDistribution;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandXboxController;
 import frc.robot.Constants.OIConstants;
 import frc.robot.subsystems.MotorSubsystem;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.button.CommandXboxController;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.hardware.power.PowerDistribution;
+import org.wpilib.system.DataLogManager;
+import org.wpilib.telemetry.Telemetry;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a

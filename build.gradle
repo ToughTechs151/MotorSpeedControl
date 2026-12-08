@@ -1,11 +1,11 @@
 plugins {
     id "java"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
-    id 'com.diffplug.spotless' version '6.16.0'
-    id "com.github.spotbugs" version "5.2.3"
+    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "com.diffplug.spotless" version "8.12.0"
+    id "com.github.spotbugs" version "6.5.15"
     id "jacoco"
-    id "org.sonarqube" version "4.4.1.3373"
+    id "org.sonarqube" version "7.6.0.18749"
 }
 
 java {
@@ -44,7 +44,7 @@ deploy {
                     files = project.fileTree('src/main/deploy')
                     directory = '/home/systemcore/deploy'
                     deleteOldFiles = false // Change to true to delete files on systemcore that no
-                                           // longer exist in deploy directory of this project
+                    // longer exist in deploy directory of this project
                 }
             }
         }
@@ -91,7 +91,9 @@ dependencies {
     compileOnly 'net.jcip:jcip-annotations:1.0'
     compileOnly 'com.github.spotbugs:spotbugs-annotations:4.7.3'
 
-    spotbugsPlugins('com.mebigfatguy.sb-contrib:sb-contrib:7.6.0') { transitive = false }
+    spotbugsPlugins('com.mebigfatguy.sb-contrib:sb-contrib:7.6.0') {
+        transitive = false
+    }
 }
 
 test {
@@ -159,7 +161,7 @@ spotless {
             exclude '**/build/**', '**/build-*/**'
         }
         greclipse()
-        indentWithSpaces(4)
+        leadingTabsToSpaces(4)
         trimTrailingWhitespace()
         endWithNewline()
     }
@@ -170,7 +172,7 @@ spotless {
         }
         eclipseWtp('xml')
         trimTrailingWhitespace()
-        indentWithSpaces(2)
+        leadingTabsToSpaces(2)
         endWithNewline()
     }
     format 'misc', {
@@ -179,7 +181,7 @@ spotless {
             exclude '**/build/**', '**/build-*/**'
         }
         trimTrailingWhitespace()
-        indentWithSpaces(2)
+        leadingTabsToSpaces(2)
         endWithNewline()
     }
 }
@@ -188,8 +190,7 @@ spotbugs {
     ignoreFailures = true
     excludeFilter = file("config/spotbugs/excludeFilter.xml")
     reportsDir = file("$project.buildDir/reports/spotbugs")
-    effort = "max"
-    reportLevel = 'low'
+    effort = com.github.spotbugs.snom.Effort.MAX
     onlyAnalyze = ['frc.robot']
 }
 

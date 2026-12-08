@@ -5,20 +5,18 @@
 package frc.sim;
 
 import com.revrobotics.sim.SparkMaxSim;
+import frc.robot.Constants.MotorConstants;
+import frc.robot.subsystems.MotorSubsystem;
+import frc.sim.Constants.MotorSimConstants;
 import org.wpilib.math.numbers.N1;
-import org.wpilib.math.system.LinearSystem;
 import org.wpilib.math.system.DCMotor;
+import org.wpilib.math.system.LinearSystem;
 import org.wpilib.math.system.Models;
 import org.wpilib.simulation.BatterySim;
 import org.wpilib.simulation.FlywheelSim;
 import org.wpilib.simulation.RoboRioSim;
-import frc.robot.Constants.MotorConstants;
-import frc.robot.subsystems.MotorSubsystem;
-import frc.sim.Constants.MotorSimConstants;
 
-/**
- * A robot motor simulation based on a linear system model with Mech2d display.
- */
+/** A robot motor simulation based on a linear system model with Mech2d display. */
 public class MotorModel implements AutoCloseable {
 
   private final MotorSubsystem motorSubsystem;
@@ -28,8 +26,9 @@ public class MotorModel implements AutoCloseable {
   // The motor gearbox represents a gearbox containing one motor.
   private final DCMotor motorGearbox = DCMotor.getNEO(1);
 
-  private final LinearSystem<N1, N1, N1> plant = Models.flywheelFromPhysicalConstants(
-      motorGearbox, MotorSimConstants.MOTOR_MOI_KG_METERS2, MotorConstants.MOTOR_GEAR_RATIO);
+  private final LinearSystem<N1, N1, N1> plant =
+      Models.flywheelFromPhysicalConstants(
+          motorGearbox, MotorSimConstants.MOTOR_MOI_KG_METERS2, MotorConstants.MOTOR_GEAR_RATIO);
 
   private final FlywheelSim motorSim = new FlywheelSim(plant, motorGearbox);
 
@@ -56,9 +55,9 @@ public class MotorModel implements AutoCloseable {
     // Finally, we set our simulated encoder's readings and simulated battery
     // voltage and save the current so it can be retrieved later.
     sparkSim.iterate(angularVelocityRadPerSec * 60.0 / (2.0 * Math.PI), 12.0, 0.02);
-    simMotorCurrent = Math.abs(
-        motorGearbox.getCurrent(
-            angularVelocityRadPerSec, motorSubsystem.getVoltageCommand()));
+    simMotorCurrent =
+        Math.abs(
+            motorGearbox.getCurrent(angularVelocityRadPerSec, motorSubsystem.getVoltageCommand()));
     // SimBattery estimates loaded battery voltages
     RoboRioSim.setVInVoltage(BatterySim.calculateDefaultBatteryLoadedVoltage(simMotorCurrent));
   }

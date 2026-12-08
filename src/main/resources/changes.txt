@@ -1,1 +1,1 @@
-Constants.java, subsystems/MotorSubsystem.java, vendordeps/REVLib.json
+.ttgradle/splash.gradle, src/main/resources/branch.txt, src/main/resources/commit.txt

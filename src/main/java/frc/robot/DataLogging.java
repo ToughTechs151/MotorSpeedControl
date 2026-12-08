@@ -4,8 +4,8 @@ package frc.robot;
 
 import org.wpilib.datalog.DataLog;
 import org.wpilib.datalog.DoubleLogEntry;
-import org.wpilib.system.DataLogManager;
 import org.wpilib.driverstation.DriverStation;
+import org.wpilib.system.DataLogManager;
 import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;
 import org.wpilib.telemetry.Telemetry;

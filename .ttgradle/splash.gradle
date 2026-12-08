@@ -4,58 +4,52 @@ import java.text.SimpleDateFormat
 def getGitHash = {
     ->
     def stdout = new ByteArrayOutputStream()
-    exec {
+    stdout = providers.exec {
         commandLine "git", "log", "-n", "1", "--oneline", "--decorate", "HEAD"
-        standardOutput = stdout
-    }
+    }.standardOutput.asText.get()
     return stdout.toString().trim()
 }
 
 def getGitBranch = {
     ->
     def stdout = new ByteArrayOutputStream()
-    exec {
+    stdout = providers.exec {
         commandLine "git", "rev-parse", "--abbrev-ref", "HEAD"
-        standardOutput = stdout
-    }
+    }.standardOutput.asText.get()
     return stdout.toString().trim()
 }
 
 def getGitFilesChanged = {
     ->
     def stdout = new ByteArrayOutputStream()
-    exec {
+    stdout = providers.exec {
         commandLine "git", "diff", "--name-only", "HEAD"
-        standardOutput = stdout
-    }
+    }.standardOutput.asText.get()
     return stdout.toString().trim().replace("\n", ", ").replace("src/main/java/frc/robot/", "")
 }
 
 def getGitRemote = {
     ->
     def stdout = new ByteArrayOutputStream()
-    exec {
+    stdout = providers.exec {
         commandLine "git", "remote", "--verbose"
-        standardOutput = stdout
-    }
+    }.standardOutput.asText.get()
     return stdout.toString().trim().replace("\n", ", ").replace("src/main/java/frc/robot/", "")
 }
 
 def getGitUser = {
     ->
     def stdout = new ByteArrayOutputStream()
-
-    exec {
+    stdout = providers.exec {
         commandLine "git", "config", "user.name"
         ignoreExitValue true
-        standardOutput = stdout
-    }
+    }.standardOutput.asText.get()
+
     def stdoutglobal = new ByteArrayOutputStream()
-    exec {
+    stdoutglobal = providers.exec {
         commandLine "git", "config", "--global", "user.name"
         ignoreExitValue true
-        standardOutput = stdoutglobal
-    }
+    }.standardOutput.asText.get()
     return stdout.toString().trim() + "  global:" + stdoutglobal.toString().trim()
 }
 
@@ -68,9 +62,8 @@ task emptyDeployFiles() {
     new File("$deployDir/deploytime.txt").text = "Empty"
 }
 
-task versionTxt(dependsOn: compileJava)  {
-
-    onlyIf { compileJava.didWork }
+task versionTxt(dependsOn: compileJava) {
+    //onlyIf { compileJava.didWork }
     // Things in the resources directory get packaged into
     // the jar file. This means we can figure out where a
     // jar file came from.
@@ -113,12 +106,11 @@ task deployHost() {
 }
 
 // Even though the resources directory is special, it is not there by default.
-// This isn't really necessary since we created the placholder file in the
+// This isn't really necessary since we created the placeholder file in the
 // resources folder, but better to be safe.
 task ensureResources() {
-
     def folder = new File("$projectDir/src/main/resources")
-    if (!folder.exists() ) {
+    if (!folder.exists()) {
         folder.mkdirs()
     }
 }
@@ -127,6 +119,6 @@ processResources.dependsOn versionTxt
 jar.dependsOn versionTxt
 // Make sure we have the resources directory.
 tasks.getByName('versionTxt').dependsOn(ensureResources)
-tasks.getByName('simulateExternalJavaDebug').dependsOn(deployHost)
-tasks.getByName('simulateExternalJavaRelease').dependsOn(deployHost)
-deploy.targets.roborio.artifacts.frcStaticFileDeploy.dependsOn(deployHost)
+//tasks.getByName('simulateExternalJavaDebug').dependsOn(deployHost)
+//tasks.getByName('simulateExternalJavaRelease').dependsOn(deployHost)
+deploy.targets.systemcore.artifacts.wpilibStaticFileDeploy.dependsOn(deployHost)

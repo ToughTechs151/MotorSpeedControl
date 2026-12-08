@@ -14,13 +14,8 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
-
-import org.wpilib.math.util.MathUtil;
-import org.wpilib.networktables.BooleanEntry;
-import org.wpilib.networktables.NetworkTableInstance;
-import org.wpilib.system.DataLogManager;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.telemetry.TelemetryTable;
+import frc.robot.Constants.MotorConstants;
+import frc.robot.util.TunableNumber;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.FunctionalCommand;
@@ -29,9 +24,12 @@ import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.hardware.bus.CANPort;
-
-import frc.robot.Constants.MotorConstants;
-import frc.robot.util.TunableNumber;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.networktables.BooleanEntry;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.system.DataLogManager;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.telemetry.TelemetryTable;
 
 /** Motor with PID plus feedforward speed control. */
 public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
@@ -47,17 +45,20 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
   private double maxSpeed = 0.0;
 
   // Setup tunable numbers and controllers for the motor.
-  private final TunableNumber proportionalGain = new TunableNumber("Motor Kp", MotorConstants.MOTOR_KP_VOLTS_PER_RPM);
-  private final TunableNumber velocityGain = new TunableNumber("Motor Kv", MotorConstants.MOTOR_KV_VOLTS_PER_RPM);
-  private final TunableNumber fixedRpm = new TunableNumber("Motor Fixed Speed", MotorConstants.MOTOR_FIXED_SPEED_RPM);
-  private final TunableNumber joystickRpm = new TunableNumber("Motor Joystick Speed",
-      MotorConstants.MOTOR_MAX_JOYSTICK_SPEED_RPM);
+  private final TunableNumber proportionalGain =
+      new TunableNumber("Motor Kp", MotorConstants.MOTOR_KP_VOLTS_PER_RPM);
+  private final TunableNumber velocityGain =
+      new TunableNumber("Motor Kv", MotorConstants.MOTOR_KV_VOLTS_PER_RPM);
+  private final TunableNumber fixedRpm =
+      new TunableNumber("Motor Fixed Speed", MotorConstants.MOTOR_FIXED_SPEED_RPM);
+  private final TunableNumber joystickRpm =
+      new TunableNumber("Motor Joystick Speed", MotorConstants.MOTOR_MAX_JOYSTICK_SPEED_RPM);
 
   // Create NT entries for buttons to run commands
-  private final BooleanEntry brakeCommandButton = NetworkTableInstance.getDefault()
-      .getBooleanTopic("Elastic/BrakeCommand").getEntry(false);
-  private final BooleanEntry coastCommandButton = NetworkTableInstance.getDefault()
-      .getBooleanTopic("Elastic/CoastCommand").getEntry(false);
+  private final BooleanEntry brakeCommandButton =
+      NetworkTableInstance.getDefault().getBooleanTopic("Elastic/BrakeCommand").getEntry(false);
+  private final BooleanEntry coastCommandButton =
+      NetworkTableInstance.getDefault().getBooleanTopic("Elastic/CoastCommand").getEntry(false);
 
   /** Create a new motorSubsystem controlled by a Profiled PID COntroller. */
   public MotorSubsystem() {
@@ -68,18 +69,18 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     motorConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(MotorConstants.CURRENT_LIMIT);
 
     // Setup the encoder scale factors
-    motorConfig.encoder
-        .quadratureMeasurementPeriod(10)
-        .quadratureAverageDepth(2);
+    motorConfig.encoder.quadratureMeasurementPeriod(10).quadratureAverageDepth(2);
 
     // Closed loop controller on SparkMax
     controller = motor.getClosedLoopController();
-    motorConfig.closedLoop
+    motorConfig
+        .closedLoop
         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
         .p(proportionalGain.get())
         .i(0)
         .d(0)
-        .outputRange(-1.0, 1.0).feedForward
+        .outputRange(-1.0, 1.0)
+        .feedForward
         .kV(velocityGain.get());
 
     motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
@@ -91,20 +92,26 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
     // Add buttons for the dashboard. Reset the button after command runs
     brakeCommandButton.set(false);
-    
-    Command brake = new InstantCommand(() -> {
-      setBrakeMode(true);
-      brakeCommandButton.set(false);
-    }).ignoringDisable(true);
+
+    Command brake =
+        new InstantCommand(
+                () -> {
+                  setBrakeMode(true);
+                  brakeCommandButton.set(false);
+                })
+            .ignoringDisable(true);
 
     new Trigger(brakeCommandButton::get).onTrue(brake);
 
     coastCommandButton.set(false);
-    
-    Command coast = new InstantCommand(() -> {
-      setBrakeMode(false);
-      coastCommandButton.set(false);
-    }).ignoringDisable(true);
+
+    Command coast =
+        new InstantCommand(
+                () -> {
+                  setBrakeMode(false);
+                  coastCommandButton.set(false);
+                })
+            .ignoringDisable(true);
 
     new Trigger(coastCommandButton::get).onTrue(coast);
   }
@@ -156,8 +163,8 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
   }
 
   /**
-   * Set the setpoint for the motor based on the tunable number. The PIDController
-   * drives the motor to this speed and holds it there.
+   * Set the setpoint for the motor based on the tunable number. The PIDController drives the motor
+   * to this speed and holds it there.
    */
   private void setFixedSetPoint(double scale) {
     controller.setSetpoint(scale * fixedRpm.get(), ControlType.kVelocity);
@@ -173,8 +180,8 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
   }
 
   /**
-   * Sets up the PID controller to run the motor at the defined setpoint speed.
-   * Preferences for tuning the controller are applied.
+   * Sets up the PID controller to run the motor at the defined setpoint speed. Preferences for
+   * tuning the controller are applied.
    */
   private void enableMotor() {
 
@@ -190,9 +197,9 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
   }
 
   /**
-   * Disables the PID control of the motor. Sets motor output to zero. NOTE: In
-   * this state the motor will slow down until it stops. Motor EMF braking will
-   * cause it to slow down faster if that mode is used.
+   * Disables the PID control of the motor. Sets motor output to zero. NOTE: In this state the motor
+   * will slow down until it stops. Motor EMF braking will cause it to slow down faster if that mode
+   * is used.
    */
   public void disableMotor() {
 
@@ -247,8 +254,8 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
   }
 
   /**
-   * Load PIDF values that can be tuned at runtime. This should only be called
-   * when the controller is disabled - for example from enable().
+   * Load PIDF values that can be tuned at runtime. This should only be called when the controller
+   * is disabled - for example from enable().
    */
   private void loadPidfTunableNumbers() {
 

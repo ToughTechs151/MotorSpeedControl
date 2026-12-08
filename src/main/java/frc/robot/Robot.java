@@ -4,23 +4,15 @@
 
 package frc.robot;
 
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.framework.TimedRobot;
+import frc.sim.RobotModel;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
-import frc.sim.RobotModel;
+import org.wpilib.framework.TimedRobot;
 
 /**
- * The VM is configured to automatically run this class, and to call the
- * functions corresponding to
- * each mode, as described in the TimedRobot documentation. If you change the
- * name of this class or
- * the package after creating this project, you must also update the
- * build.gradle file in the
+ * The VM is configured to automatically run this class, and to call the functions corresponding to
+ * each mode, as described in the TimedRobot documentation. If you change the name of this class or
+ * the package after creating this project, you must also update the build.gradle file in the
  * project.
  */
 public class Robot extends TimedRobot {
@@ -29,8 +21,8 @@ public class Robot extends TimedRobot {
   private final DataLogging datalog;
 
   /**
-   * {@code Robot} Robot constructor. It is used to create the robot
-   * container, and can optionally be used for any initialization code.
+   * {@code Robot} Robot constructor. It is used to create the robot container, and can optionally
+   * be used for any initialization code.
    */
   public Robot() {
 
@@ -44,18 +36,13 @@ public class Robot extends TimedRobot {
     // and put our
     // autonomous chooser on the dashboard.
     robotContainer = new RobotContainer();
-
   }
 
   /**
-   * {@code robotPeriodic} called every 20 ms, no matter the mode. Use this for
-   * items like
-   * diagnostics that you want ran during disabled, autonomous, teleoperated and
-   * test.
+   * {@code robotPeriodic} called every 20 ms, no matter the mode. Use this for items like
+   * diagnostics that you want ran during disabled, autonomous, teleoperated and test.
    *
-   * <p>
-   * This runs after the mode specific periodic functions, but before LiveWindow
-   * and
+   * <p>This runs after the mode specific periodic functions, but before LiveWindow and
    * SmartDashboard integrated updating.
    */
   @Override
@@ -94,8 +81,7 @@ public class Robot extends TimedRobot {
   }
 
   /**
-   * {@code autonomousInit} runs when the robot enters autonomous mode. It is used
-   * to schedule the
+   * {@code autonomousInit} runs when the robot enters autonomous mode. It is used to schedule the
    * desired autonomous command selected by your {@link RobotContainer} class.
    */
   @Override

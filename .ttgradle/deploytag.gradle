@@ -40,11 +40,11 @@ task deployGitTag() {
         tag_name = "deploy-${now_str}"
         tag_comment = '"deploy,' + "${deploy_host},${changes_str}" + '"'
 
-        exec {
+        providers.exec {
             commandLine "git", "config", "push.followTags", "true"
         }
         // Execute the git tag command.
-        exec {
+        providers.exec {
             commandLine "git", "tag", "-a", "${tag_name}", "-m", "${tag_comment}"
         }
 
@@ -53,6 +53,6 @@ task deployGitTag() {
     }
 }
 
-deployroborio.configure { finalizedBy deployGitTag}
+deploysystemcore.configure { finalizedBy deployGitTag}
 // Uncomment the following line if you want tags for simulator runs.
 // simulateExternalJavaRelease.configure { finalizedBy deployGitTag}

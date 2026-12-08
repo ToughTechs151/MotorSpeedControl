@@ -168,6 +168,13 @@ out/
 # Fleet
 .fleet
 
+# Ignore Splash Screen txt files
+#src/main/resources/*.txt
+!src/main/resources/placeholder.txt
+
+# Robot deploy txt files
+#src/main/deploy/*.txt
+
 # Simulation GUI and other tools window save file
 networktables.json
 simgui.json
